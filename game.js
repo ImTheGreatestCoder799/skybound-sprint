@@ -357,8 +357,8 @@ function update(dt) {
     const seesPlayer = Math.abs(horizontalDistance) < 300 &&
       Math.abs(verticalDistance) < 120 &&
       horizontalDistance * Math.sign(enemy.vx) > 0;
-    const speedMultiplier = seesPlayer ? 1.45 : 1.2;
-    enemy.x += Math.sign(enemy.vx) * Math.min(Math.abs(enemy.vx) * speedMultiplier, 110) * dt;
+    const speedMultiplier = seesPlayer ? 1.55 : 1.2;
+    enemy.x += Math.sign(enemy.vx) * Math.min(Math.abs(enemy.vx) * speedMultiplier, 115) * dt;
     if (enemy.x < enemy.min || enemy.x + enemy.w > enemy.max) {
       enemy.vx *= -1;
       enemy.x = Math.max(enemy.min, Math.min(enemy.max - enemy.w, enemy.x));
