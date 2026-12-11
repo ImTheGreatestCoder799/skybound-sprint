@@ -638,9 +638,15 @@ function bindTouch(id, code) {
     event.preventDefault();
     button.setPointerCapture(event.pointerId);
     keys[code] = true;
+    button.classList.add("is-pressed");
   });
-  button.addEventListener("pointerup", () => { keys[code] = false; });
-  button.addEventListener("pointercancel", () => { keys[code] = false; });
+  const release = () => {
+    keys[code] = false;
+    button.classList.remove("is-pressed");
+  };
+  button.addEventListener("pointerup", release);
+  button.addEventListener("pointercancel", release);
+  button.addEventListener("lostpointercapture", release);
 }
 
 bindTouch("leftButton", "ArrowLeft");

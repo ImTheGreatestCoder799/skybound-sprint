@@ -42,9 +42,17 @@
     </main>
 
     <div class="touch-controls" aria-label="Touch controls">
-      <button id="leftButton" type="button" aria-label="Move left">←</button>
-      <button id="rightButton" type="button" aria-label="Move right">→</button>
-      <button id="jumpButton" class="jump" type="button" aria-label="Jump">↑</button>
+      <div class="move-controls" aria-label="Movement">
+        <button id="leftButton" type="button" aria-label="Move left">
+          <span aria-hidden="true">←</span><small>LEFT</small>
+        </button>
+        <button id="rightButton" type="button" aria-label="Move right">
+          <span aria-hidden="true">→</span><small>RIGHT</small>
+        </button>
+      </div>
+      <button id="jumpButton" class="jump" type="button" aria-label="Jump">
+        <span aria-hidden="true">↑</span><small>JUMP</small>
+      </button>
     </div>
 
     <script src="game.js"></script>
