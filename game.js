@@ -352,7 +352,13 @@ function update(dt) {
   if (player.y > world.height + 100) loseLife();
 
   for (const enemy of enemies) {
-    enemy.x += enemy.vx * 1.2 * dt;
+    const horizontalDistance = player.x + player.w / 2 - (enemy.x + enemy.w / 2);
+    const verticalDistance = player.y + player.h / 2 - (enemy.y + enemy.h / 2);
+    const seesPlayer = Math.abs(horizontalDistance) < 300 &&
+      Math.abs(verticalDistance) < 120 &&
+      horizontalDistance * Math.sign(enemy.vx) > 0;
+    const speedMultiplier = seesPlayer ? 1.45 : 1.2;
+    enemy.x += Math.sign(enemy.vx) * Math.min(Math.abs(enemy.vx) * speedMultiplier, 110) * dt;
     if (enemy.x < enemy.min || enemy.x + enemy.w > enemy.max) {
       enemy.vx *= -1;
       enemy.x = Math.max(enemy.min, Math.min(enemy.max - enemy.w, enemy.x));
