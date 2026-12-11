@@ -5,6 +5,7 @@ const startButton = document.getElementById("startButton");
 const coinCountEl = document.getElementById("coinCount");
 const coinTotalEl = document.getElementById("coinTotal");
 const lifeCountEl = document.getElementById("lifeCount");
+const timeCountEl = document.getElementById("timeCount");
 const musicButton = document.getElementById("musicButton");
 
 const world = { width: 6400, height: 540 };
@@ -12,6 +13,7 @@ const keys = {};
 let gameState = "menu";
 let lives = 3;
 let coins = 0;
+let elapsedSeconds = 0;
 let cameraX = 0;
 let invulnerable = 0;
 let lastTime = 0;
@@ -209,6 +211,7 @@ function resetPlayer() {
 function resetGame() {
   lives = 3;
   coins = 0;
+  elapsedSeconds = 0;
   window.clearTimeout(nightTimer);
   nightProgress = 0;
   nightTransitioning = false;
@@ -224,6 +227,14 @@ function updateHud() {
   coinCountEl.textContent = coins;
   coinTotalEl.textContent = stars.length;
   lifeCountEl.textContent = lives;
+  timeCountEl.textContent = formatElapsedTime(elapsedSeconds);
+}
+
+function formatElapsedTime(seconds) {
+  const minutes = Math.floor(seconds / 60);
+  const wholeSeconds = Math.floor(seconds % 60);
+  const centiseconds = Math.floor((seconds % 1) * 100);
+  return `${String(minutes).padStart(2, "0")}:${String(wholeSeconds).padStart(2, "0")}.${String(centiseconds).padStart(2, "0")}`;
 }
 
 function showOverlay(eyebrow, title, text, button) {
@@ -276,7 +287,7 @@ function loseLife() {
   updateHud();
   if (lives <= 0) {
     gameState = "lost";
-    showOverlay("Try again", "Out of lives", `You collected ${coins} of ${stars.length} stars.`, "Restart");
+    showOverlay("Try again", "Out of lives", `Time: ${formatElapsedTime(elapsedSeconds)} | Coins: ${coins} / ${stars.length}`, "Restart");
   } else {
     resetPlayer();
   }
@@ -284,6 +295,8 @@ function loseLife() {
 
 function update(dt) {
   if (gameState !== "playing") return;
+  elapsedSeconds += dt;
+  timeCountEl.textContent = formatElapsedTime(elapsedSeconds);
   if (nightTransitioning) {
     nightProgress = Math.min(1, nightProgress + dt / 12);
     if (nightProgress === 1) nightTransitioning = false;
@@ -373,7 +386,7 @@ function update(dt) {
   if (player.x + player.w > flag.x && player.x < flag.x + flag.w &&
       player.y + player.h > flag.y) {
     gameState = "won";
-    showOverlay("Course complete", "You made it!", `Final score: ${coins} / ${stars.length} stars`, "Play again");
+    showOverlay("Course complete", "You made it!", `Time: ${formatElapsedTime(elapsedSeconds)} | Coins: ${coins} / ${stars.length}`, "Play again");
   }
 
   dustParticles = dustParticles.filter(p => p.life > 0);

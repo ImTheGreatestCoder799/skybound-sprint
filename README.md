@@ -1,6 +1,7 @@
 # Skybound Sprint
 
 A browser-based platformer. Collect all 50 coins, dodge the patrolling enemies, and reach the flag.
+The HUD tracks your run time and shows your final time when the game ends.
 
 ## Play
 
