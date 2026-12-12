@@ -130,8 +130,8 @@ const player = {
 const platforms = [
   { x: 0, y: 470, w: 610, h: 70 },
   { x: 610, y: 470, w: 550, h: 70 },
-  { x: 1160, y: 470, w: 430, h: 70 },
-  { x: 1690, y: 470, w: 410, h: 70 },
+  { x: 1160, y: 470, w: 530, h: 70 },
+  { x: 1690, y: 470, w: 510, h: 70 },
   { x: 2200, y: 470, w: 1000, h: 70 },
   { x: 330, y: 350, w: 160, h: 22 },
   { x: 580, y: 330, w: 130, h: 22 },
@@ -184,9 +184,6 @@ const coinSeeds = [
 let stars = coinSeeds.map(([x, y]) => ({ x, y, r: 10, collected: false, spin: Math.random() * 6 }));
 
 const enemies = [
-  { x: 950, startX: 950, y: 438, w: 38, h: 32, min: 900, max: 1140, vx: 55, phase: 0 },
-  { x: 1330, startX: 1330, y: 258, w: 38, h: 32, min: 1290, max: 1440, vx: -65, phase: 1 },
-  { x: 1860, startX: 1860, y: 268, w: 38, h: 32, min: 1810, max: 1970, vx: 70, phase: 2 },
   { x: 2360, startX: 2360, y: 288, w: 38, h: 32, min: 2310, max: 2460, vx: -60, phase: 3 },
   { x: 2780, startX: 2780, y: 438, w: 38, h: 32, min: 2740, max: 3130, vx: 75, phase: 4 },
   { x: 3260, startX: 3260, y: 438, w: 38, h: 32, min: 3210, max: 3520, vx: 65, phase: 5 },
