@@ -127,7 +127,7 @@ const player = {
 };
 
 const platforms = [
-  { x: 0, y: 470, w: 520, h: 70 },
+  { x: 0, y: 470, w: 610, h: 70 },
   { x: 610, y: 470, w: 470, h: 70 },
   { x: 1160, y: 470, w: 430, h: 70 },
   { x: 1690, y: 470, w: 410, h: 70 },
@@ -493,14 +493,10 @@ function drawPlatform(p) {
   ctx.fillStyle = blendColor("#9bc0a5", "#8194a8", nightProgress);
   ctx.fillRect(x, p.y, p.w, 3);
 
-  ctx.fillStyle = "rgba(20, 43, 35, 0.24)";
-  for (let sx = x + 18; sx < x + p.w; sx += 42) {
-    ctx.beginPath();
-    ctx.moveTo(sx, p.y + 9);
-    ctx.lineTo(sx + 16, p.y + 9);
-    ctx.lineTo(sx + 10, p.y + 26);
-    ctx.closePath();
-    ctx.fill();
+  ctx.fillStyle = "rgba(20, 43, 35, 0.2)";
+  for (let sx = x + 14, row = 0; sx < x + p.w - 8; sx += 42, row++) {
+    ctx.fillRect(sx + (row % 2) * 12, p.y + 20, 22, 3);
+    ctx.fillRect(sx, p.y + 42, 14, 3);
   }
 }
 
