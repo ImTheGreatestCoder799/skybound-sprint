@@ -122,9 +122,9 @@ function startMusic() {
 }
 
 const player = {
-  x: 90, y: 426, w: 34, h: 44,
+  x: 35, y: 426, w: 34, h: 44,
   vx: 0, vy: 0, speed: 290, jump: 780,
-  grounded: true, facing: 1, respawnX: 90, respawnY: 426
+  grounded: true, facing: 1, respawnX: 35, respawnY: 426
 };
 
 const platforms = [
@@ -214,7 +214,7 @@ function resetGame() {
   nightProgress = 0;
   nightTarget = 0;
   nightTransitioning = false;
-  player.respawnX = 90;
+  player.respawnX = 35;
   player.respawnY = 426;
   stars = coinSeeds.map(([x, y]) => ({ x, y, r: 10, collected: false, spin: Math.random() * 6 }));
   enemies.forEach(e => { e.x = e.startX; });
