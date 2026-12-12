@@ -328,12 +328,14 @@ function update(dt) {
     player.grounded = false;
   }
 
+  const previousY = player.y;
   player.vy += 1250 * dt;
   player.vy = Math.min(player.vy, 900);
   player.x += player.vx * dt;
   player.x = Math.max(0, Math.min(world.width - player.w, player.x));
 
   for (const platform of platforms) {
+    if (previousY + player.h <= platform.y || previousY >= platform.y + platform.h) continue;
     if (rectsOverlap(player, platform)) {
       if (player.vx > 0) player.x = platform.x - player.w;
       else if (player.vx < 0) player.x = platform.x + platform.w;
