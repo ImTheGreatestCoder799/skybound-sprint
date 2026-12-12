@@ -24,6 +24,7 @@ let musicStep = 0;
 let musicSongIndex = 0;
 let musicEnabled = true;
 let nightProgress = 0;
+let nightTarget = 0;
 let nightTransitioning = false;
 let nightTimer;
 
@@ -212,8 +213,9 @@ function resetGame() {
   lives = 3;
   coins = 0;
   elapsedSeconds = 0;
-  window.clearTimeout(nightTimer);
+  window.clearInterval(nightTimer);
   nightProgress = 0;
+  nightTarget = 0;
   nightTransitioning = false;
   player.respawnX = 90;
   player.respawnY = 426;
@@ -246,10 +248,14 @@ function showOverlay(eyebrow, title, text, button) {
 }
 
 function startNightCountdown() {
-  window.clearTimeout(nightTimer);
+  window.clearInterval(nightTimer);
   nightProgress = 0;
+  nightTarget = 0;
   nightTransitioning = false;
-  nightTimer = window.setTimeout(() => { nightTransitioning = true; }, 24000);
+  nightTimer = window.setInterval(() => {
+    nightTarget = nightTarget === 1 ? 0 : 1;
+    nightTransitioning = true;
+  }, 24000);
 }
 
 function startGame() {
@@ -298,8 +304,9 @@ function update(dt) {
   elapsedSeconds += dt;
   timeCountEl.textContent = formatElapsedTime(elapsedSeconds);
   if (nightTransitioning) {
-    nightProgress = Math.min(1, nightProgress + dt / 12);
-    if (nightProgress === 1) nightTransitioning = false;
+    const remaining = nightTarget - nightProgress;
+    nightProgress += Math.sign(remaining) * Math.min(Math.abs(remaining), dt / 12);
+    if (nightProgress === nightTarget) nightTransitioning = false;
   }
   invulnerable = Math.max(0, invulnerable - dt);
 
